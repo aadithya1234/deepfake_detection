@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .result {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .result.positive {
+            color: #d9534f;
+        }
+        .result.negative {
+            color: #28a745;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .modal-sidebar{
+            display: flex;
+            position: fixed;
+            top: 0;
+            background: aliceblue;
+            width: 100vw;
+            flex-direction: row;
+        
+        }
+    </style>
+</head>
+<body>
+    <div class="modal-sidebar" id="accountModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <label><h1>Welcome, {{ request.user }}</h1></label>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Deepfake Detection Result</h2>
+        <p class="result {% if is_deepfake %}positive{% else %}negative{% endif %}">
+            {% if is_deepfake %}
+                The video is likely a deepfake.
+            {% else %}
+                The video is not a deepfake.
+            {% endif %}
+        </p>
+    </div>
+    <div class="feedback">
+    <h1>Feedback Form</h1>
+        <form method="post" action="{% url 'result' %}" style="
+        display: grid;
+    ">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <textarea id="w3review" name="feedback" rows="4" cols="50">
+                </textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+</body>
+</html>
